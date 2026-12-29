@@ -192,7 +192,7 @@ content:
                   - name: video
                     label: MP4 / WebM 短视频
                     type: file
-                    description: 建议 720p/1080p、5～30 秒，单个不超过 50 MB。
+                    description: 建议 720p/1080p、5～30 秒，单个不超过 20 MB。
                   - name: poster
                     label: 视频封面
                     type: image
@@ -424,7 +424,7 @@ content:
           - name: video
             label: MP4 / WebM 短视频
             type: file
-            description: 建议 720p/1080p、5～30 秒，单个不超过 50 MB。
+            description: 建议 720p/1080p、5～30 秒，单个不超过 20 MB。
           - name: poster
             label: 视频封面
             type: image

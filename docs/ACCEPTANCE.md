@@ -47,4 +47,15 @@
 
 ## 上线后验收
 
-公开仓库、GitHub Pages 部署地址、Pages CMS 连接结果和自动更新验证在部署完成后记录。
+- 公开仓库：`https://github.com/xmfengbit/designer-portfolio`
+- 公开网站：`https://xmfengbit.github.io/designer-portfolio/`
+- GitHub Pages：已开启，工作流 `Deploy portfolio to GitHub Pages`
+- 第一次部署：GitHub Actions run `52534354478`，构建和部署均成功
+- 首页、作品页、关于页、favicon 返回 HTTP 200
+- 不存在的页面返回 HTTP 404
+- 公开首页不含「演示内容」
+- 实际 Chromium 在 390×844 与 1440×900 访问生产站点：
+  - 无页面级横向滚动
+  - 无控制台错误
+  - 站内链接与资源使用 `/designer-portfolio/` 子路径
+- 正式内容修改后的自动重新部署将在首次通过 Pages CMS 保存内容后再次验收。

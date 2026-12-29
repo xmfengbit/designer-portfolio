@@ -9,6 +9,9 @@
 
 不需要购买服务器，不需要配置 API Key，也不含数据库、自建登录、电商或 AI 功能。
 
+- 公开作品集：`https://xmfengbit.github.io/designer-portfolio/`
+- GitHub 仓库：`https://github.com/xmfengbit/designer-portfolio`
+
 ## 目录
 
 - `web/`：公开网站
@@ -53,7 +56,7 @@
 - 普通图片优先使用 JPG、PNG 或 WebP
 - GIF 用于小尺寸循环动效
 - 短视频优先使用 MP4（H.264）
-- 单个视频建议控制在 50 MB 内
+- 单个视频建议控制在 20 MB 内
 - 不把身份证号、住址等隐私信息放进公开素材
 
 ## 安全边界
