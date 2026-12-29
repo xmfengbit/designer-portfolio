@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="演示素材：字体版式">
+  <rect width="1200" height="800" fill="#22303c"/>
+  <rect x="80" y="80" width="1040" height="640" fill="none" stroke="#e9dfd0" stroke-width="3"/>
+  <text x="150" y="420" font-family="serif" font-size="220" fill="#e9dfd0">Aa</text>
+  <rect x="640" y="220" width="380" height="24" fill="#d98b6c"/>
+  <rect x="640" y="290" width="280" height="24" fill="#d98b6c" opacity="0.7"/>
+  <rect x="640" y="360" width="340" height="24" fill="#d98b6c" opacity="0.45"/>
+  <text x="150" y="680" font-family="sans-serif" font-size="24" fill="#c9c2b6">演示素材 · 仅用于本地测试</text>
+</svg>

@@ -1,0 +1,95 @@
+---
+import type { ResolvedMedia } from '../lib/types'
+
+interface Props {
+  media: ResolvedMedia
+  eager?: boolean
+  showCaption?: boolean
+}
+
+const { media, eager = false, showCaption = true } = Astro.props
+const uniqueId = `video-${media.key.replace(/[^a-zA-Z0-9_-]/g, '')}`
+const videoType = /\.webm(\?.*)?$/i.test(media.src ?? '') ? 'video/webm' : 'video/mp4'
+const frameClass = `media-frame media-frame--${media.layout}`
+---
+
+{
+  !media.src ? (
+    <div class={frameClass} data-media-frame data-media-key={media.key} data-fallback-text={media.fallbackText}>
+      <div class="media-fallback" role="status">
+        <p>{media.fallbackText}</p>
+        <button type="button" class="btn" data-reload-media>
+          重新加载
+        </button>
+      </div>
+    </div>
+  ) : media.kind === 'video' ? (
+    <div>
+      <div
+        class={frameClass}
+        data-media-frame
+        data-media-key={media.key}
+        data-fallback-text={media.fallbackText}
+        style={media.aspectRatio ? `aspect-ratio: ${media.aspectRatio};` : undefined}
+      >
+        <video
+          id={uniqueId}
+          data-portfolio-video
+          data-video-title={media.title || media.caption}
+          data-autoplay={String(media.autoplayMuted)}
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          poster={media.posterSrc ?? undefined}
+          aria-label={media.alt}
+        >
+          <source src={media.src} type={videoType} />
+          您的浏览器不支持 HTML5 视频，请查看其它作品素材。
+        </video>
+      </div>
+      <div class="media-controls">
+        <button
+          type="button"
+          class="btn"
+          data-video-control={uniqueId}
+          aria-label={`播放视频：${media.title || media.caption}`}
+          aria-pressed="false"
+        >
+          播放
+        </button>
+        <span data-video-status={uniqueId}>已暂停（静音）</span>
+      </div>
+      {showCaption && media.caption && <p class="media-caption">{media.caption}</p>}
+    </div>
+  ) : (
+    <div>
+      <div
+        class={frameClass}
+        data-media-frame
+        data-media-key={media.key}
+        data-fallback-text={media.fallbackText}
+        style={media.aspectRatio ? `aspect-ratio: ${media.aspectRatio};` : undefined}
+      >
+        <img
+          src={media.src}
+          srcset={media.srcset}
+          sizes={media.sizes}
+          width={media.width}
+          height={media.height}
+          alt={media.alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          data-media-kind={media.kind}
+        />
+      </div>
+      {showCaption && media.caption && <p class="media-caption">{media.caption}</p>}
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-reload-media]').forEach((button) => {
+    button.addEventListener('click', () => window.location.reload())
+  })
+</script>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="演示素材：抽象占位肖像">
+  <rect width="800" height="1000" fill="#ddd6c9"/>
+  <circle cx="400" cy="380" r="180" fill="#9c3f2c" opacity="0.85"/>
+  <path d="M140 1000C140 720 660 720 660 1000Z" fill="#2f3e46"/>
+  <text x="60" y="950" font-family="sans-serif" font-size="26" fill="#5c5850">演示占位图 · 非真实人物</text>
+</svg>

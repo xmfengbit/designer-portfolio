@@ -1,0 +1,285 @@
+{
+  "notice": "演示内容（DEMO ONLY）：仅用于本地构建与自动化测试，不代表真实设计师身份、履历或客户案例，禁止作为正式网站发布。",
+  "dataMode": "fixture",
+  "siteSettings": {
+    "name": "演示设计师",
+    "role": "演示身份（占位文字）",
+    "intro": "这是本地测试用的演示内容，不代表任何真实设计师身份、履历或客户案例。",
+    "email": "",
+    "contactText": "演示联系文字（请替换为真实信息）",
+    "socialLinks": [
+      {
+        "_key": "demo-link-1",
+        "label": "示例外部链接",
+        "url": "https://example.com/"
+      }
+    ],
+    "seoTitle": "演示设计师 · 作品集（演示内容）",
+    "seoDescription": "本地自动化测试使用的演示内容，禁止作为正式作品集发布。",
+    "theme": "light"
+  },
+  "homePage": {
+    "sections": [
+      {
+        "_key": "section-demo-hero",
+        "_type": "hero",
+        "sectionLabel": "演示首屏",
+        "layout": "split",
+        "title": "演示设计师",
+        "role": "演示身份（占位文字）",
+        "intro": "这是用于本地构建与自动化测试的演示内容，请替换为真实信息后再发布。",
+        "portrait": {
+          "_type": "image",
+          "alt": "演示占位图，非真实人物肖像",
+          "fixtureSrc": "/_demo/demo-portrait.svg",
+          "fixtureWidth": 800,
+          "fixtureHeight": 1000
+        }
+      },
+      {
+        "_key": "section-demo-featured",
+        "_type": "featuredWorks",
+        "sectionLabel": "演示精选作品",
+        "layout": "two-col",
+        "featuredWorks": [
+          {
+            "_key": "ref-1",
+            "_ref": "work-demo-1"
+          },
+          {
+            "_key": "ref-2",
+            "_ref": "work-demo-2"
+          },
+          {
+            "_key": "ref-3",
+            "_ref": "work-demo-3"
+          }
+        ]
+      },
+      {
+        "_key": "section-demo-gallery",
+        "_type": "gallery",
+        "sectionLabel": "演示画廊",
+        "layout": "three-col",
+        "heading": "演示画廊",
+        "items": [
+          {
+            "_key": "gallery-img-1",
+            "mediaType": "image",
+            "title": "演示色块图",
+            "caption": "演示素材：用于验证图片版式与画廊弹窗。",
+            "alt": "演示用抽象色块构图",
+            "layout": "container",
+            "image": {
+              "_type": "image",
+              "alt": "演示用抽象色块构图",
+              "fixtureSrc": "/_demo/demo-gallery-1.svg",
+              "fixtureWidth": 1200,
+              "fixtureHeight": 800
+            }
+          },
+          {
+            "_key": "gallery-gif-1",
+            "mediaType": "gif",
+            "title": "演示 GIF 动效",
+            "caption": "演示素材：用于验证 GIF 动画原样展示，不被转成静态图。",
+            "alt": "演示用两帧循环色块动画",
+            "layout": "container",
+            "gif": {
+              "_type": "image",
+              "alt": "演示用两帧循环色块动画",
+              "fixtureSrc": "/_demo/demo-loop.gif",
+              "fixtureWidth": 240,
+              "fixtureHeight": 160
+            }
+          }
+        ]
+      },
+      {
+        "_key": "section-demo-video",
+        "_type": "mediaFeature",
+        "sectionLabel": "演示短视频",
+        "layout": "centered",
+        "heading": "演示媒体展示",
+        "media": {
+          "_key": "feature-video",
+          "mediaType": "video",
+          "title": "演示短视频",
+          "caption": "演示素材：验证 HTML5 视频静音播放与播放/暂停按钮。",
+          "alt": "演示用短视频",
+          "layout": "centered",
+          "video": {
+            "_type": "file",
+            "fixtureSrc": "/_demo/demo-clip.mp4"
+          },
+          "poster": {
+            "_type": "image",
+            "alt": "演示视频封面",
+            "fixtureSrc": "/_demo/demo-gallery-1.svg",
+            "fixtureWidth": 1200,
+            "fixtureHeight": 800
+          },
+          "autoplayMuted": false
+        }
+      },
+      {
+        "_key": "section-demo-text",
+        "_type": "textBlock",
+        "sectionLabel": "演示文字段落",
+        "layout": "container",
+        "heading": "演示文字版块",
+        "body": "第一段演示文字，用于验证排版、留白与移动端换行。\n\n第二段演示文字，用于验证空行分段与无障碍对比度。所有内容均为占位演示，不代表真实设计师资料。"
+      },
+      {
+        "_key": "section-demo-about",
+        "_type": "about",
+        "sectionLabel": "演示关于我",
+        "layout": "split",
+        "aboutHeading": "演示关于我",
+        "aboutBody": "这里是演示用的自我介绍，用来验证图文左右排版和手机端堆叠效果。\n\n正式使用时，请在 Pages CMS 中替换为真实介绍。"
+      },
+      {
+        "_key": "section-demo-contact",
+        "_type": "contact",
+        "sectionLabel": "演示联系方式",
+        "layout": "container",
+        "contactHeading": "演示联系方式",
+        "contactBody": "正式上线前请在「网站设置」中填写真实邮箱与联系文字。"
+      }
+    ]
+  },
+  "works": [
+    {
+      "_id": "work-demo-1",
+      "title": "演示作品一：网格构成",
+      "slug": {
+        "current": "demo-grid-composition"
+      },
+      "category": "演示分类",
+      "year": "2026",
+      "summary": "演示用卡片摘要，展示网格与几何构成的占位案例。",
+      "body": "这是演示作品的项目介绍第一段，用于验证详情页正文排版。\n\n这是第二段，用于验证空行分段与媒体之间的间距。所有文字均为本地演示内容，不是真实客户案例。",
+      "showOnHome": true,
+      "published": true,
+      "orderRank": "a0",
+      "cover": {
+        "_type": "image",
+        "alt": "演示作品封面：网格与几何构成",
+        "fixtureSrc": "/_demo/demo-cover-grid.svg",
+        "fixtureWidth": 1200,
+        "fixtureHeight": 800
+      },
+      "media": [
+        {
+          "_key": "work1-img",
+          "mediaType": "image",
+          "title": "静态图展示",
+          "caption": "演示素材：静态图片（容器宽度）。",
+          "alt": "演示用网格构成图片",
+          "layout": "container",
+          "image": {
+            "_type": "image",
+            "alt": "演示用网格构成图片",
+            "fixtureSrc": "/_demo/demo-cover-grid.svg",
+            "fixtureWidth": 1200,
+            "fixtureHeight": 800
+          }
+        },
+        {
+          "_key": "work1-gif",
+          "mediaType": "gif",
+          "title": "GIF 动效展示",
+          "caption": "演示素材：GIF 动效保持动画。",
+          "alt": "演示用两帧循环色块动画",
+          "layout": "centered",
+          "gif": {
+            "_type": "image",
+            "alt": "演示用两帧循环色块动画",
+            "fixtureSrc": "/_demo/demo-loop.gif",
+            "fixtureWidth": 240,
+            "fixtureHeight": 160
+          }
+        },
+        {
+          "_key": "work1-video",
+          "mediaType": "video",
+          "title": "短视频展示",
+          "caption": "演示素材：HTML5 短视频，默认静音、可暂停。",
+          "alt": "演示用短视频",
+          "layout": "container",
+          "video": {
+            "_type": "file",
+            "fixtureSrc": "/_demo/demo-clip.mp4"
+          },
+          "poster": {
+            "_type": "image",
+            "alt": "演示视频封面",
+            "fixtureSrc": "/_demo/demo-gallery-1.svg",
+            "fixtureWidth": 1200,
+            "fixtureHeight": 800
+          }
+        }
+      ]
+    },
+    {
+      "_id": "work-demo-2",
+      "title": "演示作品二：字体版式",
+      "slug": {
+        "current": "demo-type-layout"
+      },
+      "category": "演示分类",
+      "year": "2026",
+      "summary": "演示用卡片摘要，展示字体与留白的占位案例。",
+      "body": "演示项目介绍：用于检查详情页在手机和电脑视口下的排版表现。\n\n所有内容均为演示数据。",
+      "showOnHome": true,
+      "published": true,
+      "orderRank": "b0",
+      "cover": {
+        "_type": "image",
+        "alt": "演示作品封面：字体版式",
+        "fixtureSrc": "/_demo/demo-cover-type.svg",
+        "fixtureWidth": 1200,
+        "fixtureHeight": 800
+      },
+      "media": [
+        {
+          "_key": "work2-img",
+          "mediaType": "image",
+          "title": "版式细节",
+          "caption": "演示素材：字体版式静态图。",
+          "alt": "演示用字体版式图片",
+          "layout": "container",
+          "image": {
+            "_type": "image",
+            "alt": "演示用字体版式图片",
+            "fixtureSrc": "/_demo/demo-cover-type.svg",
+            "fixtureWidth": 1200,
+            "fixtureHeight": 800
+          }
+        }
+      ]
+    },
+    {
+      "_id": "work-demo-3",
+      "title": "演示作品三：色块练习",
+      "slug": {
+        "current": "demo-color-study"
+      },
+      "category": "演示分类",
+      "year": "2025",
+      "summary": "演示用卡片摘要，展示色彩与形状的占位案例。",
+      "body": "演示项目介绍：用于检查无媒体或媒体加载失败时的回退显示。\n\n所有内容均为演示数据。",
+      "showOnHome": true,
+      "published": true,
+      "orderRank": "c0",
+      "cover": {
+        "_type": "image",
+        "alt": "演示作品封面：色块练习",
+        "fixtureSrc": "/_demo/demo-gallery-1.svg",
+        "fixtureWidth": 1200,
+        "fixtureHeight": 800
+      },
+      "media": []
+    }
+  ]
+}

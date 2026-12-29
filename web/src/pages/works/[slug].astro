@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import MediaBlock from '../../components/MediaBlock.astro'
+import { loadPortfolioData } from '../../lib/content'
+import { FALLBACK_TEXT, toParagraphs } from '../../lib/transform'
+import type { Work } from '../../lib/types'
+import { withBase } from '../../lib/paths'
+
+export async function getStaticPaths() {
+  const data = await loadPortfolioData()
+  return data.works.map((work) => ({
+    params: { slug: work.slug },
+    props: { work, data },
+  }))
+}
+
+interface Props {
+  work: Work
+  data: Awaited<ReturnType<typeof loadPortfolioData>>
+}
+
+const { work, data } = Astro.props
+const paragraphs = toParagraphs(work.body)
+---
+
+<BaseLayout
+  data={data}
+  title={`${work.title} · ${data.siteSettings.name}`}
+  description={work.summary || data.siteSettings.seoDescription}
+  currentPath="/works/"
+>
+  <article class="section">
+    <div class="container">
+      <p><a class="btn" href={withBase('/works/')}>← 返回作品列表</a></p>
+      <div style="height: var(--space-6)"></div>
+      <div class="narrow">
+        <p class="section-label">{work.category}{work.year ? ` · ${work.year}` : ''}</p>
+        <h1 class="page-title">{work.title}</h1>
+        {work.summary && <p class="page-lead">{work.summary}</p>}
+        {paragraphs.length > 0 && (
+          <div class="text-prose" style="margin-top: var(--space-7);">
+            {paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div style="height: var(--space-7)"></div>
+
+      {
+        work.media.length > 0 ? (
+          <div style="display: grid; gap: var(--space-7);">
+            {work.media.map((media, index) => (
+              <div class="reveal">
+                {media.title && <h2 class="section-title">{media.title}</h2>}
+                <MediaBlock media={media} eager={index === 0} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state" role="status">
+            <h2>暂未上传作品素材</h2>
+            <p>{FALLBACK_TEXT.missingMedia}</p>
+          </div>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

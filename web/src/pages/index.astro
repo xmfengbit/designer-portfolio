@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SectionRenderer from '../components/SectionRenderer.astro'
+import { loadPortfolioData } from '../lib/content'
+import { FALLBACK_TEXT } from '../lib/transform'
+import { withBase } from '../lib/paths'
+
+const data = await loadPortfolioData()
+---
+
+<BaseLayout data={data} currentPath="/">
+  {
+    data.sections.length > 0 ? (
+      data.sections.map((section, index) => (
+        <SectionRenderer section={section} data={data} index={index} />
+      ))
+    ) : (
+      <section class="section">
+        <div class="container">
+          <div class="empty-state" role="status">
+            <h1>首页尚未添加版块</h1>
+            <p>{FALLBACK_TEXT.emptySections}</p>
+            <p>
+              <a class="btn btn--primary" href={withBase('/works/')}>先去看作品列表</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

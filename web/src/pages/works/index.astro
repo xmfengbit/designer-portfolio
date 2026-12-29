@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import WorkCard from '../../components/WorkCard.astro'
+import { loadPortfolioData } from '../../lib/content'
+import { FALLBACK_TEXT } from '../../lib/transform'
+import { withBase } from '../../lib/paths'
+
+const data = await loadPortfolioData()
+const works = data.works
+---
+
+<BaseLayout data={data} title={`作品 · ${data.siteSettings.name}`} currentPath="/works/">
+  <section class="section">
+    <div class="container">
+      <p class="section-label">作品列表</p>
+      <h1 class="page-title">全部作品</h1>
+      {
+        data.siteSettings.intro && <p class="page-lead">{data.siteSettings.intro}</p>
+      }
+      <div style="height: var(--space-7)"></div>
+      {
+        works.length > 0 ? (
+          <div class="work-grid">
+            {works.map((work, index) => (
+              <WorkCard work={work} eager={index < 2} />
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state" role="status">
+            <h2>还没有公开作品</h2>
+            <p>{FALLBACK_TEXT.emptyWorks}</p>
+            <p>
+              <a class="btn" href={withBase('/about/')}>查看联系方式</a>
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

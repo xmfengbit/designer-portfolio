@@ -1,0 +1,25 @@
+# 本地环境变量（严禁提交真实密钥）
+.env
+.env.*
+!.env.example
+
+# 依赖与构建产物
+node_modules/
+web/dist/
+web/.astro/
+web/public/_demo/
+.archive/
+.cache/
+*.tsbuildinfo
+
+# 测试产物
+test-results/
+playwright-report/
+coverage/
+e2e/artifacts/
+
+# 本地缓存与日志
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

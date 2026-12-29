@@ -1,0 +1,230 @@
+---
+import MediaBlock from './MediaBlock.astro'
+import WorkCard from './WorkCard.astro'
+import { FALLBACK_TEXT, getFeaturedWorks, toParagraphs } from '../lib/transform'
+import type { PortfolioData } from '../lib/content'
+import type { Section } from '../lib/types'
+import { withBase } from '../lib/paths'
+
+interface Props {
+  section: Section
+  data: PortfolioData
+  index: number
+}
+
+const { section, data, index } = Astro.props
+const settings = data.siteSettings
+const layoutClass = `section section--${section.layout}`
+const eager = index === 0
+const featured = section.type === 'featuredWorks' ? getFeaturedWorks(section, data.works) : []
+const gridClass =
+  section.layout === 'three-col'
+    ? 'work-grid work-grid--three'
+    : section.layout === 'two-col'
+      ? 'work-grid'
+      : 'work-grid'
+const galleryClass =
+  section.layout === 'three-col' ? 'gallery-grid gallery-grid--three' : 'gallery-grid'
+---
+
+<section class={layoutClass} aria-label={section.label}>
+  <div class="container section-inner">
+    {
+      section.type === 'hero' && (
+        <div class={`hero hero--${section.layout} reveal`}>
+          <div>
+            {section.role && <p class="hero-role">{section.role}</p>}
+            <h1 class="hero-title">{section.title || settings.name}</h1>
+            {(section.intro || settings.intro) && (
+              <p class="hero-intro">{section.intro || settings.intro}</p>
+            )}
+            <div class="hero-actions">
+              <a class="btn btn--primary" href={withBase('/works/')}>浏览作品</a>
+              <a class="btn" href={withBase('/about/')}>关于与联系</a>
+            </div>
+          </div>
+          {section.portrait && (
+            <div class="hero-media" data-media-frame data-fallback-text="头像暂不可用。">
+              <img
+                src={section.portrait.src}
+                srcset={section.portrait.srcset}
+                sizes={section.portrait.sizes}
+                width={section.portrait.width}
+                height={section.portrait.height}
+                alt={section.portrait.alt || section.title || settings.name}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    {
+      section.type === 'featuredWorks' && (
+        <div class="reveal">
+          <p class="section-label">精选作品</p>
+          <h2 class="section-title">作品选集</h2>
+          {featured.length > 0 ? (
+            <div class={gridClass}>
+              {featured.map((work) => (
+                <WorkCard work={work} eager={eager} />
+              ))}
+            </div>
+          ) : (
+            <div class="empty-state" role="status">
+              <h3>暂无精选作品</h3>
+              <p>{data.works.length === 0 ? FALLBACK_TEXT.emptyWorks : FALLBACK_TEXT.emptyFeatured}</p>
+              <p>
+                <a class="btn" href={withBase('/works/')}>查看全部作品</a>
+              </p>
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    {
+      section.type === 'gallery' && (
+        <div class="reveal">
+          {section.heading && <h2 class="section-title">{section.heading}</h2>}
+          {section.gallery.length > 0 ? (
+            <div class={galleryClass}>
+              {section.gallery.map((media) => (
+                <figure class="gallery-item">
+                  {media.kind === 'video' || !media.src ? (
+                    <MediaBlock media={media} eager={eager} />
+                  ) : (
+                    <button
+                      type="button"
+                      class="gallery-trigger"
+                      data-lightbox-trigger
+                      data-src={media.src}
+                      data-srcset={media.srcset ?? ''}
+                      data-sizes={media.sizes ?? ''}
+                      data-alt={media.alt}
+                      data-caption={media.caption}
+                      data-kind={media.kind}
+                      aria-label={`放大查看：${media.title || media.caption || media.alt}`}
+                    >
+                      <div class="media-frame" data-media-frame data-fallback-text={media.fallbackText}>
+                        <img
+                          src={media.src}
+                          srcset={media.srcset}
+                          sizes={media.sizes}
+                          width={media.width}
+                          height={media.height}
+                          alt={media.alt}
+                          loading={eager ? 'eager' : 'lazy'}
+                          decoding="async"
+                          data-gallery-thumb
+                        />
+                      </div>
+                    </button>
+                  )}
+                  {media.caption && (
+                    <figcaption class="media-caption">{media.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div class="empty-state" role="status">
+              <h3>画廊暂无素材</h3>
+              <p>{FALLBACK_TEXT.missingMedia}</p>
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    {
+      section.type === 'mediaFeature' && (
+        <div class="reveal">
+          {section.heading && <h2 class="section-title">{section.heading}</h2>}
+          {section.mediaFeature ? (
+            <MediaBlock media={section.mediaFeature} eager={eager} />
+          ) : (
+            <div class="empty-state" role="status">
+              <h3>暂无展示素材</h3>
+              <p>{FALLBACK_TEXT.missingMedia}</p>
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    {
+      section.type === 'textBlock' && (
+        <div class="reveal">
+          {section.heading && <h2 class="section-title">{section.heading}</h2>}
+          <div class="text-prose">
+            {toParagraphs(section.body).map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      section.type === 'about' && (
+        <div class={`split-layout reveal ${section.layout === 'centered' ? 'narrow' : ''}`}>
+          <div class="text-prose">
+            <h2 class="section-title">{section.aboutHeading || '关于我'}</h2>
+            {toParagraphs(section.aboutBody).map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+          {section.portrait && (
+            <div class="media-frame" data-media-frame data-fallback-text="个人照片暂不可用。">
+              <img
+                src={section.portrait.src}
+                srcset={section.portrait.srcset}
+                sizes={section.portrait.sizes}
+                width={section.portrait.width}
+                height={section.portrait.height}
+                alt={section.portrait.alt || '个人照片'}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    {
+      section.type === 'contact' && (
+        <div class="contact-grid reveal">
+          <h2 class="section-title">{section.contactHeading || '联系我'}</h2>
+          {section.contactBody && <p class="page-lead">{section.contactBody}</p>}
+          <ul class="contact-links">
+            {settings.emailHref && (
+              <li>
+                <a class="btn btn--primary" href={settings.emailHref}>
+                  发送邮件：{settings.email}
+                </a>
+              </li>
+            )}
+            {settings.contactText && (
+              <li>
+                <span class="btn" aria-label={`联系文字：${settings.contactText}`}>
+                  {settings.contactText}
+                </span>
+              </li>
+            )}
+            {settings.socialLinks.map((item) => (
+              <li>
+                <a class="btn" href={item.link.href ?? '#'} rel={item.link.rel} target={item.link.target}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "_type": "hero",
+      "sectionLabel": "首屏",
+      "layout": "split",
+      "title": "设计师作品集",
+      "role": "视觉设计师",
+      "intro": "作品正在整理中，稍后更新。"
+    },
+    {
+      "_type": "featuredWorks",
+      "sectionLabel": "精选作品",
+      "layout": "two-col",
+      "heading": "精选作品"
+    },
+    {
+      "_type": "contact",
+      "sectionLabel": "联系方式",
+      "contactHeading": "联系我",
+      "contactBody": "联系方式将在整理完成后更新。"
+    }
+  ]
+}

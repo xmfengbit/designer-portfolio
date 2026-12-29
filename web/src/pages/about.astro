@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { loadPortfolioData } from '../lib/content'
+import { toParagraphs } from '../lib/transform'
+
+const data = await loadPortfolioData()
+const settings = data.siteSettings
+const aboutSection = data.sections.find((section) => section.type === 'about')
+const paragraphs = toParagraphs(aboutSection?.aboutBody || settings.intro)
+---
+
+<BaseLayout data={data} title={`关于与联系 · ${settings.name}`} currentPath="/about/">
+  <section class="section">
+    <div class="container">
+      <p class="section-label">关于与联系</p>
+      <h1 class="page-title">{aboutSection?.aboutHeading || settings.name}</h1>
+      {settings.role && <p class="hero-role">{settings.role}</p>}
+      {
+        paragraphs.length > 0 ? (
+          <div class="text-prose">
+            {paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state" role="status">
+            <h2>尚未填写自我介绍</h2>
+            <p>请在后台「网站设置」或首页「关于我」版块填写真实介绍。</p>
+          </div>
+        )
+      }
+
+      <div style="height: var(--space-8)"></div>
+
+      <div class="contact-grid">
+        <h2 class="section-title">联系我</h2>
+        <ul class="contact-links">
+          {settings.emailHref && (
+            <li>
+              <a class="btn btn--primary" href={settings.emailHref}>
+                发送邮件：{settings.email}
+              </a>
+            </li>
+          )}
+          {settings.contactText && (
+            <li>
+              <span class="btn">{settings.contactText}</span>
+            </li>
+          )}
+          {settings.socialLinks.map((item) => (
+            <li>
+              <a class="btn" href={item.link.href ?? '#'} rel={item.link.rel} target={item.link.target}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+          {!settings.emailHref && !settings.contactText && settings.socialLinks.length === 0 && (
+            <li>
+              <p>暂未填写联系方式，请在后台「网站设置」中补充。</p>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

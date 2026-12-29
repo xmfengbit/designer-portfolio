@@ -1,0 +1,45 @@
+---
+import type { Work } from '../lib/types'
+import { withBase } from '../lib/paths'
+
+interface Props {
+  work: Work
+  eager?: boolean
+}
+
+const { work, eager = false } = Astro.props
+---
+
+<article class="work-card reveal">
+  <a href={withBase(`/works/${work.slug}/`)} aria-label={`查看作品：${work.title}`}>
+    <div class="work-card-media" data-media-frame data-fallback-text="封面图暂不可用，点击进入作品详情查看其它素材。">
+      {
+        work.cover ? (
+          <img
+            src={work.cover.src}
+            srcset={work.cover.srcset}
+            sizes={work.cover.sizes}
+            width={work.cover.width}
+            height={work.cover.height}
+            alt={work.cover.alt || work.title}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            data-cover
+          />
+        ) : (
+          <div class="media-fallback" role="status">
+            <p>封面图暂不可用</p>
+          </div>
+        )
+      }
+    </div>
+    <div class="work-card-body">
+      <div class="work-card-meta">
+        <span>{work.category}</span>
+        {work.year && <span>· {work.year}</span>}
+      </div>
+      <h3 class="work-card-title">{work.title}</h3>
+      {work.summary && <p class="work-card-summary">{work.summary}</p>}
+    </div>
+  </a>
+</article>

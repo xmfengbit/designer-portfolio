@@ -1,0 +1,51 @@
+---
+import type { SiteSettings } from '../lib/types'
+import { withBase } from '../lib/paths'
+
+interface Props {
+  settings: SiteSettings
+  currentPath: string
+}
+
+const { settings, currentPath } = Astro.props
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/works/', label: '作品' },
+  { href: '/about/', label: '关于与联系' },
+]
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={withBase('/')} aria-label={`${settings.name} - 返回首页`}>{settings.name}</a>
+    <button
+      type="button"
+      class="nav-toggle"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      打开菜单
+    </button>
+    <nav class="site-nav" id="site-nav" data-site-nav aria-label="主导航">
+      {
+        navItems.map((item) => (
+          <a
+            href={withBase(item.href)}
+            aria-current={
+              item.href === '/'
+                ? currentPath === '/'
+                  ? 'page'
+                  : undefined
+                : currentPath.startsWith(item.href)
+                  ? 'page'
+                  : undefined
+            }
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

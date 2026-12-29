@@ -1,0 +1,66 @@
+---
+import '../styles/global.css'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import type { PortfolioData } from '../lib/content'
+import { withBase } from '../lib/paths'
+
+interface Props {
+  data: PortfolioData
+  title?: string
+  description?: string
+  currentPath?: string
+}
+
+const {
+  data,
+  title = data.siteSettings.seoTitle,
+  description = data.siteSettings.seoDescription,
+  currentPath = Astro.url.pathname,
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme={data.siteSettings.theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {data.siteSettings.seoImageSrc && <meta property="og:image" content={data.siteSettings.seoImageSrc} />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    {
+      data.isDemo && (
+        <div class="demo-banner" role="note">
+          <strong>演示内容</strong>：当前使用仓库内固定演示数据，仅用于本地测试，请勿作为正式作品集发布。
+        </div>
+      )
+    }
+    <SiteHeader settings={data.siteSettings} currentPath={currentPath} />
+    <main id="main-content" class="site-main">
+      <slot />
+    </main>
+    <SiteFooter settings={data.siteSettings} isDemo={data.isDemo} />
+
+    <dialog class="lightbox" data-lightbox aria-label="大图查看">
+      <div class="lightbox-inner">
+        <div class="lightbox-header">
+          <h2 class="lightbox-title" data-lightbox-title></h2>
+          <button type="button" class="btn" data-lightbox-close aria-label="关闭大图查看">关闭</button>
+        </div>
+        <div class="lightbox-media" data-lightbox-media></div>
+        <p class="lightbox-caption" data-lightbox-caption></p>
+      </div>
+    </dialog>
+
+    <script>
+      import '../scripts/site.ts'
+    </script>
+  </body>
+</html>

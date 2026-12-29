@@ -1,0 +1,33 @@
+---
+import type { SiteSettings } from '../lib/types'
+
+interface Props {
+  settings: SiteSettings
+  isDemo: boolean
+}
+
+const { settings, isDemo } = Astro.props
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © {year} {settings.name}{settings.role ? ` · ${settings.role}` : ''}
+      {isDemo ? ' · 演示内容（非真实作品）' : ''}
+    </p>
+    {
+      settings.socialLinks.length > 0 && (
+        <ul class="contact-links" aria-label="社交平台链接">
+          {settings.socialLinks.map((item) => (
+            <li>
+              <a href={item.link.href ?? '#'} rel={item.link.rel} target={item.link.target}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</footer>

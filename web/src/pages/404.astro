@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { loadPortfolioData } from '../lib/content'
+import { withBase } from '../lib/paths'
+
+const data = await loadPortfolioData()
+---
+
+<BaseLayout data={data} title={`页面不存在 · ${data.siteSettings.name}`} currentPath="">
+  <section class="section">
+    <div class="container">
+      <div class="empty-state" role="status">
+        <p class="section-label">404</p>
+        <h1>这个页面不存在</h1>
+        <p>可能作品已下线、网址已更改，或链接输入有误。</p>
+        <p style="margin-top: var(--space-5);">
+          <a class="btn btn--primary" href={withBase('/')}>返回首页</a>
+          <a class="btn" href={withBase('/works/')}>浏览作品</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
