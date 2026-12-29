@@ -47,7 +47,7 @@ describe('Pages CMS 仓库内容配置', () => {
     const home = JSON.parse(
       fs.readFileSync(path.resolve(root, 'content/home-page.json'), 'utf8'),
     ) as HomePageRaw
-    expect(settings.name).toBe('设计师作品集')
+    expect(settings.name).toBe('陈沁榆')
     expect(settings.theme).toBe('light')
     expect(home.sections?.map((section) => section._type)).toEqual([
       'hero',
